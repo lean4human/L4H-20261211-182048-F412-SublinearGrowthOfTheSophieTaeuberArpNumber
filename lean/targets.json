@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-182048-F412-SublinearGrowthOfTheSophieTaeuberArpNumber",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Work in the unit triangular lattice. For each positive integer $n$, let $\\operatorname{hex}(n)$ be the regular hexagon of side length $n$ whose sides lie on lattice lines. A convex polyiamond is a convex polygon that is a finite nonempty union of elementary lattice triangles. Consider partitions of $\\operatorname{hex}(n)$ into at least two convex polyiamonds with pairwise disjoint interiors and union equal to the hexagon. Require the pieces to be pairwise noncongruent under all Euclidean plane isometries, including reflections.\n\nThe area of a piece is its number of elementary triangles. The defect of a partition is the largest piece area minus the smallest. Let $S_{\\triangle}(n)$ be the minimum defect over all such partitions.\n\nIs $S_{\\triangle}(n)=o(n)$ as $n\\to\\infty$ through the positive integers? Equivalently, for every real $\\varepsilon>0$, does there exist an integer $N\\ge 1$ such that for every integer $n\\ge N$, some such partition of $\\operatorname{hex}(n)$ has defect strictly less than $\\varepsilon n$? The number of pieces may vary with $n$.",
+          "title": "Sublinear growth of the Sophie Taeuber-Arp number",
+          "value": "Determine whether the least area defect achievable with a variable number of pairwise noncongruent convex pieces grows sublinearly for all sufficiently large integer side lengths."
+        },
+        "zh": {
+          "statement": "在单位三角格中，对每个正整数 $n$，记 $\\operatorname{hex}(n)$ 为边长为 $n$、各边都在格线上的正六边形。凸三角格多边形是由有限个单位格三角形组成的非空凸多边形。考虑把 $\\operatorname{hex}(n)$ 剖分成至少两块凸三角格多边形，使各块的内部两两不交，且各块的并集恰为该六边形。要求各块在欧氏平面的任意等距变换下两两不全等，等距变换包括反射。\n\n每块的面积按所含单位格三角形的个数计。剖分的亏量是最大块面积与最小块面积之差。记 $S_{\\triangle}(n)$ 为所有这类剖分的最小亏量。\n\n当 $n$ 取正整数且 $n\\to\\infty$ 时，是否有 $S_{\\triangle}(n)=o(n)$？等价地，是否对每个实数 $\\varepsilon>0$，都存在整数 $N\\ge 1$，使得对每个整数 $n\\ge N$，$\\operatorname{hex}(n)$ 都存在一个这类剖分，其亏量严格小于 $\\varepsilon n$？块数可以随 $n$ 变化。",
+          "title": "Sophie Taeuber-Arp 数的次线性增长",
+          "value": "判定当整数边长趋于无穷时，允许块数变化的两两不全等凸三角格剖分所能达到的最小亏量是否为次线性增长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Érika Roldán"
+        ],
+        "locator": "Section Ten, Question Ten dot Three, page thirty-five, with discussion continuing on page thirty-six",
+        "path": "README.md",
+        "prior_credit": "Érika Roldán introduced the Sophie Taeuber-Arp number in Definition One dot One and posed the sublinear bound as Question Ten dot Three in the same preprint.",
+        "revision": "c6c54c15d1e46b4d2f57ebfe73b87de1c01d348b",
+        "sha256": "dc6248367d770361c1fcd26faf7a0b66746bd8efebceafe2ee8f50898d0325c3"
+      },
+      "state": "preparing",
+      "target_digest": "e9cabbecfe88d6141f723fd070e9c7ca5130e362cf0c60640bb8dbd91386e8f4"
+    }
+  }
 }
