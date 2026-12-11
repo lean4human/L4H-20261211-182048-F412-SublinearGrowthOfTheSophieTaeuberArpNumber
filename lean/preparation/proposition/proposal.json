@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The lattice lines run in the directions $0^\\circ$, $60^\\circ$ and $120^\\circ$. Each elementary triangle includes its boundary.",
+      "id": "triangular-lattice",
+      "lean_fragment": "  let Cell := ℤ × ℤ × Bool\n  let cellRegion (cell : Cell) : Set (ℝ × ℝ) :=\n    {p |\n      let u := p.1 - (cell.1 : ℝ)\n      let v := p.2 - (cell.2.1 : ℝ)\n      0 ≤ u ∧ u ≤ 1 ∧ 0 ≤ v ∧ v ≤ 1 ∧\n        (if cell.2.2 = true then 1 ≤ u + v else u + v ≤ 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $\\operatorname{hex}(n)$ be the regular hexagon of side length $n$ whose sides lie on lattice lines.",
+      "id": "hexagon-domain",
+      "lean_fragment": "  let hexagon (n : ℕ) : Set (ℝ × ℝ) :=\n    {p | |p.1| ≤ (n : ℝ) ∧ |p.2| ≤ (n : ℝ) ∧ |p.1 + p.2| ≤ (n : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A convex polyiamond is a convex polygon that is a finite nonempty union of elementary lattice triangles.",
+      "id": "convex-nonempty-pieces",
+      "lean_fragment": "  let pieceRegion (piece : Finset Cell) : Set (ℝ × ℝ) :=\n    {p | ∃ cell ∈ piece, p ∈ cellRegion cell}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider partitions of $\\operatorname{hex}(n)$ into at least two convex polyiamonds with pairwise disjoint interiors and union equal to the hexagon.",
+      "id": "partition-coverage",
+      "lean_fragment": "        2 ≤ r ∧\n        (∀ i, (pieces i).Nonempty ∧ Convex ℝ (pieceRegion (pieces i))) ∧\n        (∀ cell, cellRegion cell ⊆ hexagon n ↔ ∃ i, cell ∈ pieces i) ∧\n        (∀ i j, i ≠ j →\n          Disjoint (pieces i) (pieces j) ∧\n            ¬ congruent (pieceRegion (pieces i)) (pieceRegion (pieces j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require the pieces to be pairwise noncongruent under all Euclidean plane isometries, including reflections.",
+      "id": "euclidean-noncongruence",
+      "lean_fragment": "  let squaredDistance (p q : ℝ × ℝ) : ℝ :=\n    let u := p.1 - q.1\n    let v := p.2 - q.2\n    u ^ 2 + u * v + v ^ 2\n  let congruent (A B : Set (ℝ × ℝ)) : Prop :=\n    ∃ f : (ℝ × ℝ) ≃ (ℝ × ℝ),\n      (∀ p q, squaredDistance (f p) (f q) = squaredDistance p q) ∧\n        f '' A = B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The area of a piece is its number of elementary triangles. The defect of a partition is the largest piece area minus the smallest. Let $S_{\\triangle}(n)$ be the minimum defect over all such partitions.",
+      "id": "area-defect",
+      "lean_fragment": "        (∀ i j, ((pieces i).card : ℝ) - ((pieces j).card : ℝ) < ε * (n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $S_{\\triangle}(n)=o(n)$ as $n\\to\\infty$ through the positive integers? Equivalently, for every real $\\varepsilon>0$, does there exist an integer $N\\ge 1$ such that for every integer $n\\ge N$, some such partition of $\\operatorname{hex}(n)$ has defect strictly less than $\\varepsilon n$? The number of pieces may vary with $n$.",
+      "id": "sublinear-quantifiers",
+      "lean_fragment": "  ∀ ε : ℝ, 0 < ε →\n    ∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n      ∃ (r : ℕ) (pieces : Fin r → Finset Cell),",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c6c54c15d1e46b4d2f57ebfe73b87de1c01d348b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement encodes admissible partitions as finite sets of closed elementary triangles. Its quantifiers ask for a partition with arbitrarily small relative area defect at every sufficiently large side length. The number of pieces may vary with the side length.",
+      "credit": "Érika Roldán defined the Sophie Taeuber-Arp number in Definition One dot One and posed the sublinear bound in Question Ten dot Three of her December 2026 preprint, The Sophie Taeuber-Arp Problem.",
+      "motivation": "The paper gives a linear upper bound on the least area defect for every sufficiently large side length and a constant bound along an infinite subsequence. This question asks whether the least defect divided by side length tends to zero along all positive integer side lengths.",
+      "statement": "Work in the unit triangular lattice. For each positive integer $n$, let $\\operatorname{hex}(n)$ be the regular hexagon of side length $n$ whose sides lie on lattice lines. A convex polyiamond is a convex polygon that is a finite nonempty union of elementary lattice triangles. Consider partitions of $\\operatorname{hex}(n)$ into at least two convex polyiamonds with pairwise disjoint interiors and union equal to the hexagon. Require the pieces to be pairwise noncongruent under all Euclidean plane isometries, including reflections.\n\nThe area of a piece is its number of elementary triangles. The defect of a partition is the largest piece area minus the smallest. Let $S_{\\triangle}(n)$ be the minimum defect over all such partitions.\n\nIs $S_{\\triangle}(n)=o(n)$ as $n\\to\\infty$ through the positive integers? Equivalently, for every real $\\varepsilon>0$, does there exist an integer $N\\ge 1$ such that for every integer $n\\ge N$, some such partition of $\\operatorname{hex}(n)$ has defect strictly less than $\\varepsilon n$? The number of pieces may vary with $n$.",
+      "title": "Sublinear growth of the Sophie Taeuber-Arp number"
+    },
+    "zh": {
+      "contribution": "形式化用闭单位格三角形的有限集合表示合法剖分，要求对每个正实数容差，在每个充分大的整数边长上都存在相对亏量严格小于该容差的剖分。块数可以随边长变化。",
+      "credit": "Érika Roldán 在二〇二六年十二月的预印本《The Sophie Taeuber-Arp Problem》中以定义一点一引入 Sophie Taeuber-Arp 数，并在问题十点三独立提出次线性上界问题。",
+      "motivation": "论文对所有充分大的整数边长给出最小亏量的线性上界，并在一个无穷子序列上给出常数上界。原题询问沿全部正整数边长趋于无穷时，最小亏量除以边长所得的比值是否趋于零。",
+      "statement": "在单位三角格中，对每个正整数 $n$，记 $\\operatorname{hex}(n)$ 为边长为 $n$、各边都在格线上的正六边形。凸三角格多边形是由有限个单位格三角形组成的非空凸多边形。考虑把 $\\operatorname{hex}(n)$ 剖分成至少两块凸三角格多边形，使各块的内部两两不交，且各块的并集恰为该六边形。要求各块在欧氏平面的任意等距变换下两两不全等，等距变换包括反射。\n\n每块的面积按所含单位格三角形的个数计。剖分的亏量是最大块面积与最小块面积之差。记 $S_{\\triangle}(n)$ 为所有这类剖分的最小亏量。\n\n当 $n$ 取正整数且 $n\\to\\infty$ 时，是否有 $S_{\\triangle}(n)=o(n)$？等价地，是否对每个实数 $\\varepsilon>0$，都存在整数 $N\\ge 1$，使得对每个整数 $n\\ge N$，$\\operatorname{hex}(n)$ 都存在一个这类剖分，其亏量严格小于 $\\varepsilon n$？块数可以随 $n$ 变化。",
+      "title": "Sophie Taeuber-Arp 数的次线性增长"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-182048-F412-SublinearGrowthOfTheSophieTaeuberArpNumber",
+  "review_scope": {
+    "boundary_cases": "Closed triangles allow shared edges and vertices. Positive side lengths exclude the degenerate hexagon, and the asymptotic condition is unaffected by discarding finitely many small orders.",
+    "correspondence": {
+      "conclusion": "Every positive real tolerance must have a positive integer threshold such that every side length from that threshold onward has an admissible partition with defect strictly below tolerance times side length.",
+      "correspondence": "The board boundaries are lattice lines and its contained cells cover it exactly. Cell-set disjointness expresses interior disjointness. The axial metric gives Euclidean congruence, and the largest ordered difference of cell counts gives the defect.",
+      "definitions": "Elementary cells are the two closed triangles at each integer axial coordinate pair. A piece is a nonempty finite union of such cells with a convex region. The defect is the largest triangle count minus the smallest.",
+      "hypotheses": "The regular hexagon has positive integer side length and lattice-aligned sides. Its finitely many pieces are nonempty and convex, cover the board, have pairwise disjoint interiors, and are pairwise noncongruent under Euclidean isometries.",
+      "reviewer": "site-review-17y7pif6d-upRaIXDvc4wbrBU3dRDPzv_1Vt9NNi2iU",
+      "scope": "Question Ten dot Three asks about all sufficiently large lengths and allows the number of pieces to vary. The target asserts the positive answer and a proof of its negation would give the negative answer.",
+      "source_statement": "This is the sublinear bound asked by Érika Roldán in Question Ten dot Three of the first arXiv version, on page thirty-five. The definition and partition conventions appear on page two."
+    },
+    "dependencies": "The target defines the board, cell regions, pieces and congruence with Mathlib types. The comparison uses Definition One dot One and Question Ten dot Three, with Proposition Five dot Three ensuring the eventual existence of admissible partitions.",
+    "domains": "Coordinates are real in the plane and cell origins are integral. Side lengths, the threshold and the piece count are natural numbers, with the threshold positive and the piece count at least two.",
+    "nonvacuity": "Proposition Five dot Three constructs an admissible three-piece partition for every side length at least four. The board has finitely many cells, so for these orders an admissible partition attains the minimum.",
+    "preparer": "site-publication-c6c54c15d1e46b4d2f57ebfe73b87de1c01d348b",
+    "reviewer": "site-review-17y7pif6d-upRaIXDvc4wbrBU3dRDPzv_1Vt9NNi2iU",
+    "source_sha256": "dc6248367d770361c1fcd26faf7a0b66746bd8efebceafe2ee8f50898d0325c3",
+    "target_digest": "e9cabbecfe88d6141f723fd070e9c7ca5130e362cf0c60640bb8dbd91386e8f4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Érika Roldán"
+    ],
+    "locator": "Section Ten, Question Ten dot Three, page thirty-five, with discussion continuing on page thirty-six",
+    "path": "README.md",
+    "prior_credit": "Érika Roldán introduced the Sophie Taeuber-Arp number in Definition One dot One and posed the sublinear bound as Question Ten dot Three in the same preprint.",
+    "revision": "c6c54c15d1e46b4d2f57ebfe73b87de1c01d348b",
+    "sha256": "dc6248367d770361c1fcd26faf7a0b66746bd8efebceafe2ee8f50898d0325c3"
+  },
+  "source_digest": "dc6248367d770361c1fcd26faf7a0b66746bd8efebceafe2ee8f50898d0325c3",
+  "sources": {
+    "README.md": {
+      "sha256": "dc6248367d770361c1fcd26faf7a0b66746bd8efebceafe2ee8f50898d0325c3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Cell := ℤ × ℤ × Bool\n  let cellRegion (cell : Cell) : Set (ℝ × ℝ) :=\n    {p |\n      let u := p.1 - (cell.1 : ℝ)\n      let v := p.2 - (cell.2.1 : ℝ)\n      0 ≤ u ∧ u ≤ 1 ∧ 0 ≤ v ∧ v ≤ 1 ∧\n        (if cell.2.2 = true then 1 ≤ u + v else u + v ≤ 1)}\n  let hexagon (n : ℕ) : Set (ℝ × ℝ) :=\n    {p | |p.1| ≤ (n : ℝ) ∧ |p.2| ≤ (n : ℝ) ∧ |p.1 + p.2| ≤ (n : ℝ)}\n  let pieceRegion (piece : Finset Cell) : Set (ℝ × ℝ) :=\n    {p | ∃ cell ∈ piece, p ∈ cellRegion cell}\n  let squaredDistance (p q : ℝ × ℝ) : ℝ :=\n    let u := p.1 - q.1\n    let v := p.2 - q.2\n    u ^ 2 + u * v + v ^ 2\n  let congruent (A B : Set (ℝ × ℝ)) : Prop :=\n    ∃ f : (ℝ × ℝ) ≃ (ℝ × ℝ),\n      (∀ p q, squaredDistance (f p) (f q) = squaredDistance p q) ∧\n        f '' A = B\n  ∀ ε : ℝ, 0 < ε →\n    ∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →\n      ∃ (r : ℕ) (pieces : Fin r → Finset Cell),\n        2 ≤ r ∧\n        (∀ i, (pieces i).Nonempty ∧ Convex ℝ (pieceRegion (pieces i))) ∧\n        (∀ cell, cellRegion cell ⊆ hexagon n ↔ ∃ i, cell ∈ pieces i) ∧\n        (∀ i j, i ≠ j →\n          Disjoint (pieces i) (pieces j) ∧\n            ¬ congruent (pieceRegion (pieces i)) (pieceRegion (pieces j))) ∧\n        (∀ i j, ((pieces i).card : ℝ) - ((pieces j).card : ℝ) < ε * (n : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "e9cabbecfe88d6141f723fd070e9c7ca5130e362cf0c60640bb8dbd91386e8f4"
+  },
+  "target_id": "proposition"
+}

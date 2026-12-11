@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both orientation cases include the shared diagonal. A diagonal point belongs to both closed cells but belongs to neither cell interior along that diagonal.",
+      "clause": "triangular-lattice",
+      "conclusion": "The Boolean selects the two closed equilateral unit triangles in each unit coordinate parallelogram. These are precisely the elementary lattice cells.",
+      "definitions": "The two coordinate basis vectors have unit length and meet at sixty degrees. The axes and the diagonals with constant coordinate sum give the three families of lattice lines.",
+      "dependencies": "This is a coordinate realization of the lattice convention on page two and uses the same axial Euclidean metric as the congruence clause.",
+      "hypotheses": "The vertex grid is the unit triangular lattice. Non-strict bounds on the two coordinates and their sum retain the complete triangle boundary.",
+      "nonvacuity": "Each orientation has nonempty interior and has explicit lattice vertices. Together the two orientations cover each coordinate parallelogram.",
+      "quantifiers": "Both orientations occur at every integer pair in the plane. The cell definition is independent of the board side length.",
+      "scope_and_credit": "Roldán specifies the triangular lattice directions in Section One. The axial coordinates implement that convention for her sublinear bound question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequalities include the six sides and vertices. The degenerate order zero is outside the tested domain because the tail starts at a positive threshold.",
+      "clause": "hexagon-domain",
+      "conclusion": "The three pairs of inequalities define a centered regular lattice hexagon. A lattice symmetry puts any board of the specified kind in this position.",
+      "definitions": "The upper and lower bounds on the two axial coordinates and their sum cut out six sides of Euclidean length equal to the side parameter.",
+      "dependencies": "The side lengths use the unit basis and the Euclidean geometry of the triangular-lattice clause.",
+      "hypotheses": "With integral positive side length, the six boundaries lie on lattice lines and the origin is in the interior.",
+      "nonvacuity": "Every positive side length gives a board with nonempty interior and finitely many contained cells, with six times the square of the side length many cells.",
+      "quantifiers": "The board is indexed by a natural side length. The tail clause supplies a positive threshold and only tests lengths at least that threshold.",
+      "scope_and_credit": "Section One fixes the board geometry for Roldán's number. Choosing its centered axial representative preserves the partition and its defect.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single unit triangle qualifies as a piece. An empty set or a region with empty interior cannot qualify under the nonemptiness and whole-cell requirements.",
+      "clause": "convex-nonempty-pieces",
+      "conclusion": "A nonempty convex finite union of whole triangles is a convex polygon because it equals the convex hull of the finitely many triangle vertices.",
+      "definitions": "The piece region is the union of the closed triangles indexed by its finite cell set. The target separately requires that union to be convex.",
+      "dependencies": "Convexity in axial real-pair coordinates is Euclidean convexity under the invertible linear map to the plane. The clause uses the preceding cell geometry.",
+      "hypotheses": "The cell set of every piece is required to be nonempty, and the existential piece count is at least two.",
+      "nonvacuity": "The nonempty requirement provides at least one full cell in every piece. Proposition Five dot Three supplies admissible partitions for all orders at least four.",
+      "quantifiers": "For each tested side length the target chooses a finite indexed family. Nonemptiness and convexity are required of every indexed piece.",
+      "scope_and_credit": "This is the convex polyiamond convention in Section One and the at-least-two condition in Definition One dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct cell sets can share vertices or edges as planar regions. A repeated cell would overlap in an open triangle interior and is excluded.",
+      "clause": "partition-coverage",
+      "conclusion": "The contained closed cells cover the entire hexagon. If two piece interiors met, their intersection would contain an open set and hence a point in a triangle interior, forcing a common cell.",
+      "definitions": "The biconditional assigns exactly the cells wholly contained in the hexagon to the union of piece cell sets. Disjointness makes that assignment unique.",
+      "dependencies": "The argument uses the triangular tiling, the fact that the board is bounded by integer lattice lines, and the finite unions in the piece definition.",
+      "hypotheses": "Integral board bounds follow lattice lines, so no board boundary cuts the interior of a grid cell. Each piece uses only whole grid cells.",
+      "nonvacuity": "For large side lengths Proposition Five dot Three supplies a partition with three pieces. The equivalence for every cell also forbids spurious cells outside the board.",
+      "quantifiers": "Coverage ranges over every lattice cell. Disjointness is imposed for every distinct pair of piece indices and the family has at least two indices.",
+      "scope_and_credit": "The finite cover and disjoint-interiors conditions are from Section One. Definition One dot One supplies the lower bound of two on the number of pieces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reflections, rotations and translations are all tested. Congruence of a piece with itself is irrelevant because the partition clause uses distinct indices.",
+      "clause": "euclidean-noncongruence",
+      "conclusion": "Transport through the axial coordinate map identifies the tested bijections with Euclidean isometries. The image equality is the paper's congruence relation.",
+      "definitions": "In a basis of unit vectors at sixty degrees, squared Euclidean distance is the sum of the squared coordinate differences and their product.",
+      "dependencies": "The isometry comparison uses the same axial basis as the triangular cells and applies to the closed piece regions defined by their cell unions.",
+      "hypotheses": "The image must equal the other complete piece region. There is no restriction on the orientation of the plane bijection.",
+      "nonvacuity": "The identity map is a distance-preserving bijection and witnesses congruence of equal regions. Proposition Five dot Three supplies a family with distinct congruence classes.",
+      "quantifiers": "Congruence asks for a bijection on the whole plane that preserves distances for every pair of points. The target negates it for every distinct pair of pieces.",
+      "scope_and_credit": "Section One defines congruence by any isometry of the plane. The reflection wording in the frozen manuscript makes the full scope explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal areas are permitted when shapes are noncongruent. Self-pairs give zero, which satisfies the strict bound for a positive tolerance and positive side length.",
+      "clause": "area-defect",
+      "conclusion": "The pair formed by the largest and smallest pieces realizes the defect, and all ordered differences are at most that defect. The comparisons are therefore equivalent to the strict defect bound.",
+      "definitions": "The cardinality counts elementary triangles in a piece. Subtraction after both casts to the reals is the signed difference between the two triangle counts.",
+      "dependencies": "This uses the piece cardinalities and the coverage, nonemptiness and disjointness conditions of the partition clause.",
+      "hypotheses": "The piece count is at least two. Finiteness gives both a largest and a smallest area, and the area threshold is positive.",
+      "nonvacuity": "Finitely many grid cells lie in each board, and admissible partitions exist from side length four onward. The optimum defect is attained at each such length.",
+      "quantifiers": "The strict comparison ranges over all ordered pairs of the finite, nonempty index set. The positive tolerance and tested side length are fixed for that partition.",
+      "scope_and_credit": "Triangle-count area and defect are defined in Section One. Definition One dot One minimizes over all admissible piece counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Side length zero need not be compared and the threshold may be enlarged to four. The number of pieces and the cells can vary with side length and tolerance.",
+      "clause": "sublinear-quantifiers",
+      "conclusion": "The target asserts the positive answer to the little-oh question. Since the normalized defect is nonnegative, its convergence to zero is equivalent to a strict upper bound for every positive tolerance throughout some tail.",
+      "definitions": "The number in the question is the attained least defect among all admissible partitions. Its normalized value is the least defect divided by the side length.",
+      "dependencies": "The reformulation uses the finite board, the pairwise comparison for the area spread, and the paper's existence result for large side lengths.",
+      "hypotheses": "The implication restricts the tolerance to positive reals. The threshold is at least one and the board lengths are the integers from the threshold onward.",
+      "nonvacuity": "Every side length from four onward has a partition by Proposition Five dot Three. Attainment makes the minimum and partition witness formulations equivalent on that tail.",
+      "quantifiers": "The quantifier order is every positive real tolerance, some positive natural threshold, every integer side length in that tail, then some admissible partition.",
+      "scope_and_credit": "Roldán poses this asymptotic question separately as Question Ten dot Three. The perfect-partition and bounded-defect questions and the exact three-piece conjecture have different conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b256f4cc96f0be189cef317003a2eb492c2aa2de09932a128d02d3515ed0d64a",
+  "repository": "lean4human/L4H-20261211-182048-F412-SublinearGrowthOfTheSophieTaeuberArpNumber",
+  "reviewer_operation": "site-review-17y7pif6d-upRaIXDvc4wbrBU3dRDPzv_1Vt9NNi2iU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page two supplies the lattice, convexity, congruence, covering, area and minimum conventions. Page thirty-five separately asks whether that unrestricted minimum is sublinear. The seven anchors account for each geometric condition and the full eventual quantifier order. Axis coordinates give the same Euclidean geometry. Since the number of cells is finite and Proposition Five dot Three gives an admissible partition from order four onward, on a tail the minimum is attained and its strict bound is equivalent to the existence of a partition with that bound. The theorem for exactly three pieces supplies only a restricted optimum and is outside the proof obligation for Question Ten dot Three.",
+  "source_digest": "dc6248367d770361c1fcd26faf7a0b66746bd8efebceafe2ee8f50898d0325c3",
+  "target_id": "proposition"
+}
