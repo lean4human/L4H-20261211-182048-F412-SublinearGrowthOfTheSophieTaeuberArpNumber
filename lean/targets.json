@@ -24,6 +24,30 @@
           "value": "判定当整数边长趋于无穷时，允许块数变化的两两不全等凸三角格剖分所能达到的最小亏量是否为次线性增长。"
         }
       },
+      "review": {
+        "boundary_cases": "Closed triangles allow shared edges and vertices. Positive side lengths exclude the degenerate hexagon, and the asymptotic condition is unaffected by discarding finitely many small orders.",
+        "correspondence": {
+          "conclusion": "Every positive real tolerance must have a positive integer threshold such that every side length from that threshold onward has an admissible partition with defect strictly below tolerance times side length.",
+          "correspondence": "The board boundaries are lattice lines and its contained cells cover it exactly. Cell-set disjointness expresses interior disjointness. The axial metric gives Euclidean congruence, and the largest ordered difference of cell counts gives the defect.",
+          "definitions": "Elementary cells are the two closed triangles at each integer axial coordinate pair. A piece is a nonempty finite union of such cells with a convex region. The defect is the largest triangle count minus the smallest.",
+          "hypotheses": "The regular hexagon has positive integer side length and lattice-aligned sides. Its finitely many pieces are nonempty and convex, cover the board, have pairwise disjoint interiors, and are pairwise noncongruent under Euclidean isometries.",
+          "reviewer": "site-review-17y7pif6d-upRaIXDvc4wbrBU3dRDPzv_1Vt9NNi2iU",
+          "scope": "Question Ten dot Three asks about all sufficiently large lengths and allows the number of pieces to vary. The target asserts the positive answer and a proof of its negation would give the negative answer.",
+          "source_statement": "This is the sublinear bound asked by Érika Roldán in Question Ten dot Three of the first arXiv version, on page thirty-five. The definition and partition conventions appear on page two."
+        },
+        "dependencies": "The target defines the board, cell regions, pieces and congruence with Mathlib types. The comparison uses Definition One dot One and Question Ten dot Three, with Proposition Five dot Three ensuring the eventual existence of admissible partitions.",
+        "domains": "Coordinates are real in the plane and cell origins are integral. Side lengths, the threshold and the piece count are natural numbers, with the threshold positive and the piece count at least two.",
+        "evidence": {
+          "audit_sha256": "c61ed5ed9968b611f223dba75521cdf8721c1f9b3b971dc92fd8726074ee440b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b256f4cc96f0be189cef317003a2eb492c2aa2de09932a128d02d3515ed0d64a"
+        },
+        "nonvacuity": "Proposition Five dot Three constructs an admissible three-piece partition for every side length at least four. The board has finitely many cells, so for these orders an admissible partition attains the minimum.",
+        "preparer": "site-publication-c6c54c15d1e46b4d2f57ebfe73b87de1c01d348b",
+        "reviewer": "site-review-17y7pif6d-upRaIXDvc4wbrBU3dRDPzv_1Vt9NNi2iU",
+        "source_sha256": "dc6248367d770361c1fcd26faf7a0b66746bd8efebceafe2ee8f50898d0325c3",
+        "target_digest": "e9cabbecfe88d6141f723fd070e9c7ca5130e362cf0c60640bb8dbd91386e8f4"
+      },
       "source": {
         "authors": [
           "Érika Roldán"
@@ -34,7 +58,7 @@
         "revision": "c6c54c15d1e46b4d2f57ebfe73b87de1c01d348b",
         "sha256": "dc6248367d770361c1fcd26faf7a0b66746bd8efebceafe2ee8f50898d0325c3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e9cabbecfe88d6141f723fd070e9c7ca5130e362cf0c60640bb8dbd91386e8f4"
     }
   }
